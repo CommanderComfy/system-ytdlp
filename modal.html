@@ -1,0 +1,34 @@
+<!-- Download Modal -->
+<div class="modal-overlay" id="downloadModal">
+    <div class="window download-modal">
+        <div class="title-bar">
+            <div class="title-bar-text">Download File</div>
+        </div>
+        <div class="window-body modal-content">
+            <div class="modal-field">
+                <label for="filenameInput">Filename:</label>
+                <input type="text" id="filenameInput" placeholder="Enter filename">
+            </div>
+
+            <div class="modal-field">
+                <label>Format:</label>
+                <input type="text" id="formatDisplay" readonly disabled>
+            </div>
+
+            <div class="download-progress" id="downloadProgress">
+                <label>Download Progress:</label>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressText">Preparing download...</p>
+            </div>
+
+            <div id="modalStatus" class="status-message"></div>
+
+            <div class="modal-buttons">
+                <button onclick="cancelDownload()">Cancel</button>
+                <button onclick="confirmDownload()" id="downloadBtn">Download</button>
+            </div>
+        </div>
+    </div>
+</div>

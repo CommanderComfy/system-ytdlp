@@ -1,0 +1,121 @@
+/* Dark Mode Styles */
+
+body.dark-mode {
+    background: black;
+    color: white;
+}
+
+body.dark-mode .window {
+    background: #3c3c3c;
+    border-color: #555;
+}
+
+body.dark-mode .title-bar {
+    background: linear-gradient(90deg, #1a1a1a 0%, #2d2d30 100%);
+    border-color: #555;
+}
+
+body.dark-mode .title-bar-text {
+    color: white;
+    text-shadow:
+        -1px -1px 0 #666,
+        1px -1px 0 #666,
+        -1px 1px 0 #666,
+        1px 1px 0 #666,
+        2px 2px 0 #666;
+}
+
+body.dark-mode .window-body {
+    background: #2d2d30;
+    color: #e0e0e0;
+}
+
+body.dark-mode fieldset {
+    border-color: #555;
+    background: #383838;
+}
+
+body.dark-mode legend {
+    color: #e0e0e0;
+}
+
+body.dark-mode input[type="text"],
+body.dark-mode input[type="url"],
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #404040;
+    border-color: #666;
+    color: #e0e0e0;
+}
+
+body.dark-mode input[type="text"]:focus,
+body.dark-mode input[type="url"]:focus,
+body.dark-mode select:focus {
+    border-color: #888;
+    background: #4a4a4a;
+}
+
+body.dark-mode button {
+    background: #505050;
+    border-color: #666;
+    color: #e0e0e0;
+}
+
+body.dark-mode button:hover {
+    background: #606060;
+}
+
+body.dark-mode button:active {
+    background: #404040;
+}
+
+body.dark-mode .status-message.success {
+    background: #1a4a1a;
+    border-color: #2a6a2a;
+    color: #90ff90;
+}
+
+body.dark-mode .status-message.error {
+    background: #4a1a1a;
+    border-color: #6a2a2a;
+    color: #ff9090;
+}
+
+body.dark-mode .status-message.info {
+    background: #1a1a4a;
+    border-color: #2a2a6a;
+    color: #9090ff;
+}
+
+body.dark-mode .preview-container {
+    border-color: #555;
+    background: #383838;
+}
+
+body.dark-mode .modal-overlay {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+body.dark-mode .download-modal .window {
+    background: #3c3c3c;
+    border-color: #555;
+}
+
+body.dark-mode .download-modal .window-body {
+    background: #2d2d30;
+}
+
+body.dark-mode .progress-bar {
+    background: #404040;
+    border-color: #666;
+}
+
+body.dark-mode .progress-fill {
+    background: #4080ff;
+}
+
+body.dark-mode .theme-toggle-container {
+    background: #404040;
+    border-color: #666;
+    color: #e0e0e0;
+}

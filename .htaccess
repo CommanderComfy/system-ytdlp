@@ -1,0 +1,31 @@
+RewriteEngine On
+
+# Allow access to downloads directory
+RewriteRule ^downloads/(.*)$ downloads/$1 [L]
+
+# Route API calls to api.php
+RewriteRule ^api/download$ api.php?action=download [L]
+RewriteRule ^api/formats$ api.php?action=formats [L]
+RewriteRule ^api/info$ api.php?action=info [L]
+
+# Prevent direct access to PHP files except api.php
+<Files *.php>
+    Order Deny,Allow
+    Deny from all
+</Files>
+<Files api.php>
+    Order Allow,Deny
+    Allow from all
+</Files>
+
+# Security headers
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set X-XSS-Protection "1; mode=block"
+
+# Enable CORS for API
+<FilesMatch "\.(php)$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "POST, GET, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type"
+</FilesMatch>

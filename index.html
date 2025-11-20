@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YT-DLP Downloader</title>
+    <link rel="stylesheet" href="https://unpkg.com/@sakun/system.css@latest/dist/system.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="modal.css">
+    <link rel="stylesheet" href="dark-mode.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle-container">
+        <label for="darkModeToggle">Dark Mode</label>
+        <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()">
+    </div>
+
+    <div class="window">
+        <div class="title-bar">
+            <div class="title-bar-text">YT-DLP Video/Audio Downloader</div>
+        </div>
+        <div class="window-body">
+            <h1>Video & Audio Downloader</h1>
+            <p>Download videos and audio from YouTube and other platforms using yt-dlp</p>
+
+            <div class="container">
+                <div class="field-row">
+                    <label for="urlInput">Video URL:</label>
+                </div>
+                <div class="url-input-group">
+                    <input type="text" id="urlInput" placeholder="https://www.youtube.com/watch?v=..." />
+                    <button id="previewBtn" onclick="loadPreview()">Preview</button>
+                </div>
+
+                <div class="status-message" id="statusMessage"></div>
+
+                <div class="preview-container" id="previewContainer">
+                    <p>Enter a URL and click "Preview" to see the video</p>
+                </div>
+
+                <fieldset>
+                    <legend>Basic Download Options</legend>
+                    <div class="download-buttons">
+                        <button onclick="downloadVideo('mp4', '720')">
+                            Download Video (MP4)
+                        </button>
+                        <button onclick="downloadAudio('mp3')">
+                            Download Audio (MP3)
+                        </button>
+                        <button onclick="downloadVideo('webm')">
+                            Download WebM Video
+                        </button>
+                        <button onclick="downloadAudio('m4a')">
+                            Download M4A Audio
+                        </button>
+                        <button onclick="downloadVideo('mkv')">
+                            Download MKV Video
+                        </button>
+                    </div>
+                </fieldset>
+
+                <div class="advanced-section">
+                    <button onclick="toggleAdvanced()" id="advancedToggle">
+                        ▼ Show Advanced Options
+                    </button>
+
+                    <div class="advanced-options" id="advancedOptions">
+                        <div class="option-group">
+                            <label for="qualitySelect">Video Quality:</label>
+                            <select id="qualitySelect">
+                                <option value="best">Best Quality</option>
+                                <option value="1080">1080p</option>
+                                <option value="720">720p</option>
+                                <option value="480">480p</option>
+                                <option value="360">360p</option>
+                                <option value="worst">Lowest Quality</option>
+                            </select>
+                        </div>
+
+                        <div class="option-group">
+                            <label for="audioBitrate">Audio Bitrate:</label>
+                            <select id="audioBitrate">
+                                <option value="best">Best Available</option>
+                                <option value="320">320 kbps</option>
+                                <option value="256">256 kbps</option>
+                                <option value="192">192 kbps</option>
+                                <option value="128">128 kbps</option>
+                                <option value="96">96 kbps</option>
+                            </select>
+                        </div>
+
+                        <div class="option-group">
+                            <input type="checkbox" id="extractSubtitles">
+                            <label for="extractSubtitles">Extract Subtitles</label>
+                        </div>
+
+                        <div class="option-group">
+                            <input type="checkbox" id="embedThumbnail">
+                            <label for="embedThumbnail">Embed Thumbnail (for audio)</label>
+                        </div>
+
+                        <div class="option-group">
+                            <input type="checkbox" id="playlistDownload">
+                            <label for="playlistDownload">Download Entire Playlist</label>
+                        </div>
+
+                        <div class="option-group">
+                            <label for="customArgs">Custom yt-dlp Arguments:</label>
+                            <input type="text" id="customArgs" placeholder="--geo-bypass --no-warnings" style="width: 100%;">
+                        </div>
+
+                        <div class="option-group">
+                            <button onclick="getFormats()">Get Available Formats</button>
+                            <div id="formatsContainer" class="format-grid"></div>
+                        </div>
+
+                        <div class="download-buttons">
+                            <button onclick="downloadWithOptions()">
+                                Download with Custom Options
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="components.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

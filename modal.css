@@ -1,0 +1,71 @@
+/* Modal Styles */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.download-modal {
+    width: 500px;
+    max-width: 90%;
+}
+
+.modal-content {
+    padding: 20px;
+}
+
+.modal-field {
+    margin: 15px 0;
+}
+
+.modal-field label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.modal-field input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.download-progress {
+    display: none;
+    margin: 15px 0;
+}
+
+.download-progress.show {
+    display: block;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #c0c0c0;
+    border: 1px inset #dfdfdf;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #000080;
+    width: 0%;
+    transition: width 0.3s;
+}
