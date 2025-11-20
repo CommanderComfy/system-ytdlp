@@ -9,12 +9,10 @@ if (!file_exists($ytdlpPath)) {
     $ytdlpPath = 'yt-dlp';
 }
 
-$downloadDir = __DIR__ . '/downloads/';
+$downloadDir = sys_get_temp_dir() . '/ytdlp-downloads/';
 if (!file_exists($downloadDir)) {
     mkdir($downloadDir, 0777, true);
 }
-
-$tempDir = sys_get_temp_dir();
 
 function sanitizeFilename($filename) {
     $filename = preg_replace('/[^\w\s\d\-_~,;:\[\]\(\).]/', '', $filename);
@@ -221,10 +219,15 @@ if ($result['returnCode'] === 0) {
             }
         }
 
+        // Create a unique download token
+        $token = uniqid('dl_');
+        $tokenFile = $downloadDir . $token . '.info';
+        file_put_contents($tokenFile, json_encode(['file' => $downloadedFile, 'name' => $filename]));
+
         echo json_encode([
             'success' => true,
             'filename' => $filename,
-            'downloadUrl' => '/downloads/' . $filename,
+            'downloadUrl' => '/download.php?token=' . $token,
             'size' => filesize($downloadedFile)
         ]);
     } else {

@@ -13,14 +13,13 @@ Upload all files in this directory to your Hostinger public_html folder:
 - `script.js` - Main JavaScript functionality
 - `api.php` - PHP backend API
 - `.htaccess` - Apache configuration
-- `downloads/` - Download directory (ensure 755 permissions)
+- `download.php` - Secure file download handler
 
 ## Hostinger Setup Requirements
 
 1. **Upload all files** to your domain's public_html directory
-2. **Set permissions** for downloads folder to 755 or 777
-3. **Install yt-dlp** on server (may require SSH access or contact support)
-4. **Update yt-dlp path** in api.php if needed
+2. **Install yt-dlp** on server (may require SSH access or contact support)
+3. **Update yt-dlp path** in api.php if needed
 
 ## Configuration
 
@@ -53,7 +52,9 @@ After upload, test the site:
 
 ## Notes
 
-- Downloads are temporary (deleted after 1 hour)
+- Files are stored temporarily in /tmp directory (auto-cleaned by system)
+- Downloads are automatically deleted after each download
 - Subtitles can be downloaded if checkbox is checked in Advanced Options
 - All downloads go through rename modal popup
 - Supports YouTube, many other video sites
+- No permission setup required - uses system temp directory

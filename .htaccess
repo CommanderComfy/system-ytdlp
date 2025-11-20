@@ -1,19 +1,20 @@
 RewriteEngine On
 
-# Allow access to downloads directory
-RewriteRule ^downloads/(.*)$ downloads/$1 [L]
-
 # Route API calls to api.php
 RewriteRule ^api/download$ api.php?action=download [L]
 RewriteRule ^api/formats$ api.php?action=formats [L]
 RewriteRule ^api/info$ api.php?action=info [L]
 
-# Prevent direct access to PHP files except api.php
+# Prevent direct access to PHP files except api.php and download.php
 <Files *.php>
     Order Deny,Allow
     Deny from all
 </Files>
 <Files api.php>
+    Order Allow,Deny
+    Allow from all
+</Files>
+<Files download.php>
     Order Allow,Deny
     Allow from all
 </Files>
